@@ -35,13 +35,7 @@ export function LockScreen({ error }: LockScreenProps) {
         </p>
       )}
 
-      <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-        <a
-          href="/auth/vk"
-          className="rounded-2xl bg-[#0077ff] px-8 py-3.5 font-semibold text-white shadow-[0_12px_40px_-12px_rgba(0,119,255,0.8)] transition-transform hover:scale-105"
-        >
-          {t('lock.vk')}
-        </a>
+      <div className="mt-10">
         <a
           href="/auth/yandex"
           className="rounded-2xl bg-[#fc3f1d] px-8 py-3.5 font-semibold text-white shadow-[0_12px_40px_-12px_rgba(252,63,29,0.8)] transition-transform hover:scale-105"

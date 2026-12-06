@@ -5,7 +5,6 @@
   "lock": {
     "tap": "TAP! TAP!",
     "subtitle": "Sign in to open the box",
-    "vk": "Sign in with VK ID",
     "yandex": "Sign in with Yandex",
     "privacy": "Only your name and avatar are used",
     "error": "Sign-in failed. Try again."
