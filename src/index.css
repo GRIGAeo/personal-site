@@ -229,3 +229,65 @@
   border: 1px solid rgb(255 255 255 / 0.18);
   box-shadow: 0 24px 80px -24px var(--r2);
 }
+
+/* --- Анимация выпадения бойца (как в Brawl Stars) --- */
+
+/* Сцена с перспективой для крутящегося силуэта */
+.spin-stage {
+  perspective: 900px;
+}
+
+/* Силуэт крутится вокруг вертикальной оси и постепенно замедляется */
+@keyframes brawlerSpin {
+  0% {
+    transform: rotateY(0deg) scale(1);
+  }
+
+  50% {
+    transform: rotateY(1440deg) scale(1.06);
+  }
+
+  78% {
+    transform: rotateY(2880deg) scale(1.14);
+  }
+
+  100% {
+    transform: rotateY(3600deg) scale(1.2);
+  }
+}
+
+.spin-silhouette {
+  animation: brawlerSpin 2.2s cubic-bezier(0.25, 0.6, 0.3, 1) forwards;
+}
+
+/* Быстрые лучи за силуэтом */
+.rays-spin {
+  position: absolute;
+  inset: -25%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 14deg,
+    rgb(255 255 255 / 0.12) 19deg 24deg,
+    transparent 29deg 360deg
+  );
+  animation: raysSpin 1s linear infinite;
+}
+
+/* Белая вспышка в момент раскрытия */
+@keyframes flashFade {
+  0% {
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 0.95;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.flash {
+  animation: flashFade 0.7s ease-out forwards;
+}

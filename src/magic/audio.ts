@@ -36,6 +36,54 @@ export function playTick(step: number): void {
   oscillator.stop(start + 0.1)
 }
 
+/** Вспышка в момент «взрыва» ящика. */
+export function playBurst(): void {
+  const ctx = ensureContext()
+  if (!ctx) return
+  const start = ctx.currentTime
+  const buffer = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.35), ctx.sampleRate)
+  const data = buffer.getChannelData(0)
+  for (let i = 0; i < data.length; i += 1) {
+    data[i] = (Math.random() * 2 - 1) * (1 - i / data.length)
+  }
+  const noise = ctx.createBufferSource()
+  noise.buffer = buffer
+  const filter = ctx.createBiquadFilter()
+  filter.type = 'highpass'
+  filter.frequency.value = 500
+  const gain = ctx.createGain()
+  gain.gain.setValueAtTime(0.5, start)
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.35)
+  noise.connect(filter)
+  filter.connect(gain)
+  gain.connect(ctx.destination)
+  noise.start(start)
+  noise.stop(start + 0.4)
+}
+
+/** «Вжух» пока силуэт крутится. */
+export function playSpin(): void {
+  const ctx = ensureContext()
+  if (!ctx) return
+  const start = ctx.currentTime
+  const oscillator = ctx.createOscillator()
+  const filter = ctx.createBiquadFilter()
+  const gain = ctx.createGain()
+  oscillator.type = 'sawtooth'
+  oscillator.frequency.setValueAtTime(150, start)
+  oscillator.frequency.exponentialRampToValueAtTime(900, start + 1.9)
+  filter.type = 'lowpass'
+  filter.frequency.value = 1600
+  gain.gain.setValueAtTime(0.0001, start)
+  gain.gain.exponentialRampToValueAtTime(0.08, start + 0.15)
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + 2.0)
+  oscillator.connect(filter)
+  filter.connect(gain)
+  gain.connect(ctx.destination)
+  oscillator.start(start)
+  oscillator.stop(start + 2.05)
+}
+
 /** Фанфары при выпадении бойца: арпеджио-взлёт + аккорд + «бум». */
 export function playReveal(): void {
   const ctx = ensureContext()

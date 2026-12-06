@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Magic — Grigory Shchelokaev"
+    "title": "TAP! TAP! — Grigory Shchelokaev"
   },
   "lock": {
     "tap": "TAP! TAP!",
@@ -23,7 +23,6 @@
       "mythic": "Mythic",
       "legendary": "Legendary"
     },
-    "stats": "Stats",
     "again": "Open another",
     "secret": "🔥 Secret legendary brawler! 🔥"
   }

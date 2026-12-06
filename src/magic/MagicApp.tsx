@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useReducedMotion } from 'motion/react'
 import { LanguageSwitcher } from '../components/LanguageSwitcher'
-import { playReveal, playTick } from './audio'
+import { playBurst, playReveal, playSpin, playTick } from './audio'
 import { BrawlerCard } from './BrawlerCard'
 import { Chest } from './Chest'
 import { Confetti } from './Confetti'
@@ -10,7 +11,7 @@ import { rollRandom, userBrawler } from './roll'
 import type { Player } from './roll'
 import type { Brawler } from '../content/magic.deck'
 
-type Phase = 'loading' | 'locked' | 'ready' | 'opening' | 'reveal'
+type Phase = 'loading' | 'locked' | 'ready' | 'opening' | 'spinning' | 'reveal'
 
 const KONAMI = [
   'arrowup',
@@ -27,15 +28,23 @@ const KONAMI = [
 
 export function MagicApp() {
   const { t } = useTranslation()
+  const prefersReducedMotion = useReducedMotion()
+
   const [phase, setPhase] = useState<Phase>('loading')
   const [user, setUser] = useState<Player | null>(null)
   const [error, setError] = useState(false)
   const [brawler, setBrawler] = useState<Brawler | null>(null)
+  const [pending, setPending] = useState<Brawler | null>(null)
   const [secretDrop, setSecretDrop] = useState(false)
 
   const openedOnce = useRef(false)
   const secretArmed = useRef(false)
+  const pendingRef = useRef<Brawler | null>(null)
   const timers = useRef<number[]>([])
+
+  // Тайминги как в Brawl Stars: тряска ящика -> вспышка -> крутящийся силуэт -> раскрытие.
+  const shakeTime = prefersReducedMotion ? 400 : 1500
+  const spinTime = prefersReducedMotion ? 300 : 2200
 
   useEffect(() => {
     document.title = t('meta.title')
@@ -62,16 +71,19 @@ export function MagicApp() {
     if (!user) return
     setPhase('opening')
 
+    const tickCount = prefersReducedMotion ? 3 : 9
+    const tickGap = prefersReducedMotion ? 100 : 150
     let step = 0
-    for (let i = 0; i < 14; i += 1) {
+    for (let i = 0; i < tickCount; i += 1) {
       timers.current.push(
         window.setTimeout(() => {
           playTick(step)
           step += 1
-        }, i * 160),
+        }, i * tickGap),
       )
     }
 
+    // Вспышка и переход к крутящемуся силуэту.
     timers.current.push(
       window.setTimeout(() => {
         const isSecret = secretArmed.current
@@ -80,13 +92,24 @@ export function MagicApp() {
         secretArmed.current = false
 
         const dropped = isSecret || firstOpen ? userBrawler(user) : rollRandom()
-        setBrawler(dropped)
+        pendingRef.current = dropped
+        setPending(dropped)
         setSecretDrop(isSecret)
+        playBurst()
+        playSpin()
+        setPhase('spinning')
+      }, shakeTime),
+    )
+
+    // Раскрытие карточки.
+    timers.current.push(
+      window.setTimeout(() => {
+        setBrawler(pendingRef.current)
         playReveal()
         setPhase('reveal')
-      }, 2400),
+      }, shakeTime + spinTime),
     )
-  }, [user])
+  }, [user, prefersReducedMotion, shakeTime, spinTime])
 
   // Пасхалка: Konami-код -> гарантированный легендарный дроп (сам пользователь).
   useEffect(() => {
@@ -118,6 +141,8 @@ export function MagicApp() {
 
   const openAgain = () => {
     setSecretDrop(false)
+    setBrawler(null)
+    setPending(null)
     setPhase('ready')
   }
 
@@ -139,6 +164,31 @@ export function MagicApp() {
           opening={phase === 'opening'}
           onOpen={beginOpen}
         />
+      )}
+
+      {phase === 'spinning' && pending && (
+        <div className="relative z-10 flex min-h-screen items-center justify-center px-6">
+          <div className="spin-stage relative flex h-64 w-64 items-center justify-center">
+            <div aria-hidden="true" className="rays-spin absolute -inset-16" />
+            <div className="spin-silhouette h-full w-full">
+              {pending.photo ? (
+                <img
+                  src={pending.photo}
+                  alt=""
+                  onError={() => setPending(null)}
+                  className="h-full w-full rounded-full object-cover brightness-0"
+                />
+              ) : (
+                <div
+                  aria-hidden="true"
+                  className="flex h-full w-full items-center justify-center rounded-full border border-white/20 bg-white/10 text-8xl brightness-0"
+                >
+                  {pending.emoji}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
       )}
 
       {phase === 'reveal' && brawler && (
@@ -176,6 +226,9 @@ export function MagicApp() {
       )}
 
       <Confetti active={phase === 'reveal'} />
+      {phase === 'reveal' && (
+        <div aria-hidden="true" className="flash pointer-events-none fixed inset-0 z-50 bg-white" />
+      )}
     </div>
   )
 }
