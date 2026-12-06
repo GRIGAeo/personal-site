@@ -16,7 +16,7 @@ import requests
 from dotenv import load_dotenv
 from flask import Flask, abort, jsonify, redirect, request, send_from_directory, session
 
-load_dotenv()
+load_dotenv(BASE_DIR / '.env')
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DIST = BASE_DIR / 'dist-flask'
