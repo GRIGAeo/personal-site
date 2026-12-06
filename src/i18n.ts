@@ -1,5 +1,7 @@
 import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
+import magicEn from './content/magic.en.json'
+import magicRu from './content/magic.ru.json'
 import uiEn from './content/ui.en.json'
 import uiRu from './content/ui.ru.json'
 import type { Locale } from './content/config'
@@ -32,8 +34,9 @@ function detectLanguage(): Locale {
 
 void i18n.use(initReactI18next).init({
   resources: {
-    ru: { translation: uiRu },
-    en: { translation: uiEn },
+    // ui.*.json — главный сайт, magic.*.json — страница /magic. Ключи объединены.
+    ru: { translation: { ...uiRu, ...magicRu } },
+    en: { translation: { ...uiEn, ...magicEn } },
   },
   lng: detectLanguage(),
   fallbackLng: fallbackLanguage,

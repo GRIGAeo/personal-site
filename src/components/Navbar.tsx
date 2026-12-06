@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { config, pick } from '../content/config'
+import { config, magicUrl, pick } from '../content/config'
 import { useLocale } from '../useLocale'
 import { LanguageSwitcher } from './LanguageSwitcher'
 
@@ -35,6 +35,12 @@ export function Navbar() {
                 {t(item.key)}
               </a>
             ))}
+            <a
+              href={magicUrl}
+              className="text-sm font-medium text-accent/80 transition-colors hover:text-accent"
+            >
+              {t('nav.magic')}
+            </a>
           </nav>
           <LanguageSwitcher />
         </div>

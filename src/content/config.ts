@@ -105,6 +105,16 @@ export const config: ProfileConfig = {
  */
 export const photoSrc = `${import.meta.env.BASE_URL}${config.photo.replace(/^\//, '')}`
 
+/**
+ * Ссылка на страницу магии (/magic).
+ * Когда сайт отдан Flask-сервером (base = '/'), это просто '/magic'.
+ * На GitHub Pages магии нет, поэтому там ссылка ведёт на этот же адрес
+ * на Flask-хостинге — подставь сюда свой публичный URL (например,
+ * https://твой-логин.pythonanywhere.com).
+ */
+const magicHost = 'https://<твой-логин>.pythonanywhere.com'
+export const magicUrl = import.meta.env.BASE_URL === '/' ? '/magic' : `${magicHost}/magic`
+
 /** Достаёт нужный язык из пары { ru, en }. */
 export function pick(value: Localized, locale: Locale): string {
   return value[locale]

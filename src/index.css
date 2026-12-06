@@ -126,3 +126,106 @@
   padding-left: 1rem;
   color: rgb(255 255 255 / 0.6);
 }
+
+/* ===== Страница /magic ===== */
+
+/* Фон в духе открытия ящика: тёмный сине-фиолетовый */
+.bg-magic {
+  background:
+    radial-gradient(1200px 600px at 50% -10%, rgb(59 82 219 / 0.35), transparent 60%),
+    radial-gradient(800px 500px at 85% 110%, rgb(124 58 237 / 0.25), transparent 60%),
+    var(--color-ink);
+}
+
+/* Пульсирующее «ЖМИ! ЖМИ!» */
+@keyframes pulseTap {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.22);
+  }
+}
+
+.pulse-tap {
+  animation: pulseTap 0.9s ease-in-out infinite;
+}
+
+/* Тряска сундука при открытии */
+@keyframes chestShake {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+
+  20% {
+    transform: rotate(-6deg) scale(1.04);
+  }
+
+  40% {
+    transform: rotate(6deg) scale(1.06);
+  }
+
+  60% {
+    transform: rotate(-5deg) scale(1.08);
+  }
+
+  80% {
+    transform: rotate(4deg) scale(1.1);
+  }
+}
+
+.chest-shake {
+  animation: chestShake 0.5s ease-in-out infinite;
+}
+
+/* Вращающиеся световые лучи */
+@keyframes raysSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.rays {
+  position: absolute;
+  inset: -30%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 22deg,
+    rgb(255 255 255 / 0.05) 26deg 30deg,
+    transparent 34deg 360deg
+  );
+  animation: raysSpin 14s linear infinite;
+}
+
+/* Цвета редкостей (как у карточек в Brawl Stars) */
+.rarity-rare {
+  --r1: #8ef5a8;
+  --r2: #2ea44f;
+}
+
+.rarity-epic {
+  --r1: #d9a7ff;
+  --r2: #7c3aed;
+}
+
+.rarity-mythic {
+  --r1: #ff9d9d;
+  --r2: #dc2626;
+}
+
+.rarity-legendary {
+  --r1: #ffe082;
+  --r2: #d97706;
+}
+
+.rarity-card {
+  background: linear-gradient(160deg, var(--r1), var(--r2));
+}
+
+.brawler-frame {
+  border: 1px solid rgb(255 255 255 / 0.18);
+  box-shadow: 0 24px 80px -24px var(--r2);
+}

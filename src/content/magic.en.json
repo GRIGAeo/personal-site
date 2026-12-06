@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "title": "Magic — Grigory Shchelokaev"
+  },
+  "lock": {
+    "tap": "TAP! TAP!",
+    "subtitle": "Sign in to open the box",
+    "vk": "Sign in with VK ID",
+    "yandex": "Sign in with Yandex",
+    "privacy": "Only your name and avatar are used",
+    "error": "Sign-in failed. Try again."
+  },
+  "chest": {
+    "greeting": "Hey, {{name}}!",
+    "open": "Open the box",
+    "logout": "Sign out",
+    "back": "Back to the site"
+  },
+  "reveal": {
+    "new": "You got a new brawler!",
+    "rarity": {
+      "rare": "Rare",
+      "epic": "Epic",
+      "mythic": "Mythic",
+      "legendary": "Legendary"
+    },
+    "stats": "Stats",
+    "again": "Open another",
+    "secret": "🔥 Secret legendary brawler! 🔥"
+  }
+}
