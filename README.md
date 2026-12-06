@@ -107,7 +107,7 @@ VK ID из проекта убран намеренно: для него тре�
 2. **Web → Add a new web app → Manual configuration → Python 3.12**.
 3. В консоли Bash: `git clone https://github.com/GRIGAeo/personal-site.git`.
 4. Собери фронтенд **локально** (`npm run build:server`) и загрузи папку `dist-flask` через вкладку **Files** (или собери в Bash, если поставить Node).
-5. Создай `.env` с боевыми ключами и `VK_REDIRECT_URI`/`YANDEX_REDIRECT_URI` вида `https://<твой-логин>.pythonanywhere.com/auth/...`.
+5. Создай `.env` в папке проекта с боевыми ключами и `YANDEX_REDIRECT_URI` вида `https://<твой-логин>.pythonanywhere.com/auth/yandex/callback`.
 6. В WSGI-файле укажи путь и импортируй приложение:
 
    ```python
@@ -116,7 +116,22 @@ VK ID из проекта убран намеренно: для него тре�
    from server.app import app as application
    ```
 
-7. Reload → сайт на `https://<логин>.pythonanywhere.com`, магия на `/magic`.
+7. **Account → Allowlist** (бесплатные аккаунты): добавь `oauth.yandex.ru`, `login.yandex.ru`, `avatars.yandex.net`.
+8. Reload → сайт на `https://<логин>.pythonanywhere.com`, магия на `/magic`.
+
+### Альтернатива: Render.com (деплой прямо из GitHub)
+
+Если не хочется возиться с загрузкой файлов — Render собирает проект сам:
+
+1. Зарегистрируйся на https://render.com.
+2. **New → Web Service → подключи репозиторий `personal-site`** (файл `render.yaml` уже в репозитории, настройки подхватятся автоматически).
+3. В Dashboard → Environment задай переменные:
+   - `YANDEX_CLIENT_ID`, `YANDEX_CLIENT_SECRET` — как в `.env`;
+   - `YANDEX_REDIRECT_URI` = `https://<имя-сервиса>.onrender.com/auth/yandex/callback` (имя Render покажет после создания).
+4. Добавь тот же callback в настройки приложения на oauth.yandex.ru.
+5. Сайт — `https://<имя>.onrender.com`, магия — `/magic`.
+
+Минус бесплатного тарифа Render: сервис «засыпает» через ~15 минут простоя, первое открытие после сна занимает около минуты.
 
 ---
 

@@ -1,0 +1,20 @@
+# Деплой на Render.com прямо из GitHub-репозитория.
+# На Render: New -> Web Service -> выбрать репозиторий personal-site.
+# Переменные YANDEX_* задаются в Dashboard (Environment), в git они не попадают.
+services:
+  - type: web
+    name: personal-site
+    runtime: python
+    buildCommand: pip install -r server/requirements.txt && npm ci && npm run build:server
+    startCommand: gunicorn --bind 0.0.0.0:$PORT server.app:app
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: SECRET_KEY
+        generateValue: true
+      - key: YANDEX_CLIENT_ID
+        sync: false
+      - key: YANDEX_CLIENT_SECRET
+        sync: false
+      - key: YANDEX_REDIRECT_URI
+        sync: false

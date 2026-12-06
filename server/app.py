@@ -16,10 +16,10 @@ import requests
 from dotenv import load_dotenv
 from flask import Flask, abort, jsonify, redirect, request, send_from_directory, session
 
-load_dotenv(BASE_DIR / '.env')
-
 BASE_DIR = Path(__file__).resolve().parent.parent
 DIST = BASE_DIR / 'dist-flask'
+
+load_dotenv(BASE_DIR / '.env')
 
 app = Flask(__name__, static_folder=None)
 app.secret_key = os.environ.get('SECRET_KEY', 'dev-secret-change-me')
