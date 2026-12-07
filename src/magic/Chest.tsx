@@ -49,24 +49,16 @@ export function Chest({ user, opening, onOpen }: ChestProps) {
         type="button"
         onClick={onOpen}
         disabled={opening}
-        className="group relative mt-14"
+        className="group relative mt-10"
         aria-label={t('chest.open')}
       >
-        <div
-          className={`relative flex h-44 w-64 items-end justify-center rounded-2xl bg-gradient-to-b from-[#3b52db] to-[#1e2b8f] pb-5 text-7xl shadow-[0_24px_90px_-24px_rgba(59,82,219,0.9)] ${
-            opening
-              ? 'chest-shake'
-              : 'transition-transform duration-300 group-hover:scale-105'
-          }`}
-        >
-          <span aria-hidden="true" className="absolute inset-x-0 top-5 h-1.5 bg-[#ffd166]" />
-          <span
-            aria-hidden="true"
-            className="absolute left-1/2 top-0 h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-[#c79a2e] bg-[#ffd166] shadow"
-          />
-          <span aria-hidden="true">🎁</span>
+        <div aria-hidden="true" className={`loot-box ${opening ? 'chest-shake' : ''}`}>
+          <div className="loot-case" />
+          <div className="loot-light" />
+          <div className="loot-lid" />
+          <div className="loot-lock"><span /></div>
         </div>
-        <p className="mt-5 text-xs font-semibold uppercase tracking-[0.25em] text-white/50">
+        <p className="arcade-button mt-9">
           {t('chest.open')}
         </p>
       </button>

@@ -2,14 +2,16 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useReducedMotion } from 'motion/react'
 import { LanguageSwitcher } from '../components/LanguageSwitcher'
-import { playBurst, playReveal, playSpin, playTick } from './audio'
+import { playOpening, playReveal } from './audio'
 import { BrawlerCard } from './BrawlerCard'
+import { BrawlerPortrait } from './BrawlerPortrait'
 import { Chest } from './Chest'
 import { Confetti } from './Confetti'
 import { LockScreen } from './LockScreen'
 import { rollRandom, userBrawler } from './roll'
 import type { Player } from './roll'
 import type { Brawler } from '../content/magic.deck'
+import './magic.css'
 
 type Phase = 'loading' | 'locked' | 'ready' | 'opening' | 'spinning' | 'reveal'
 
@@ -34,17 +36,14 @@ export function MagicApp() {
   const [user, setUser] = useState<Player | null>(null)
   const [error, setError] = useState(false)
   const [brawler, setBrawler] = useState<Brawler | null>(null)
-  const [pending, setPending] = useState<Brawler | null>(null)
   const [secretDrop, setSecretDrop] = useState(false)
 
   const openedOnce = useRef(false)
-  const secretArmed = useRef(false)
-  const pendingRef = useRef<Brawler | null>(null)
+  const opening = useRef(false)
   const timers = useRef<number[]>([])
 
-  // Тайминги как в Brawl Stars: тряска ящика -> вспышка -> крутящийся силуэт -> раскрытие.
-  const shakeTime = prefersReducedMotion ? 400 : 1500
-  const spinTime = prefersReducedMotion ? 300 : 2200
+  const shakeTime = prefersReducedMotion ? 260 : 1350
+  const spinTime = prefersReducedMotion ? 240 : 1650
 
   useEffect(() => {
     document.title = t('meta.title')
@@ -67,62 +66,37 @@ export function MagicApp() {
       .catch(() => setPhase('locked'))
   }, [])
 
-  const beginOpen = useCallback(() => {
-    if (!user) return
+  const beginOpen = useCallback((secret = false) => {
+    if (!user || opening.current) return
+    opening.current = true
+    const dropped = secret || !openedOnce.current ? userBrawler(user) : rollRandom()
+    openedOnce.current = true
+    setBrawler(dropped)
+    setSecretDrop(secret)
+    if (dropped.photo) new Image().src = dropped.photo
     setPhase('opening')
-
-    const tickCount = prefersReducedMotion ? 3 : 9
-    const tickGap = prefersReducedMotion ? 100 : 150
-    let step = 0
-    for (let i = 0; i < tickCount; i += 1) {
-      timers.current.push(
-        window.setTimeout(() => {
-          playTick(step)
-          step += 1
-        }, i * tickGap),
-      )
-    }
-
-    // Вспышка и переход к крутящемуся силуэту.
-    timers.current.push(
+    playOpening(shakeTime / 1000, spinTime / 1000)
+    timers.current = [
+      window.setTimeout(() => setPhase('spinning'), shakeTime),
       window.setTimeout(() => {
-        const isSecret = secretArmed.current
-        const firstOpen = !openedOnce.current
-        openedOnce.current = true
-        secretArmed.current = false
-
-        const dropped = isSecret || firstOpen ? userBrawler(user) : rollRandom()
-        pendingRef.current = dropped
-        setPending(dropped)
-        setSecretDrop(isSecret)
-        playBurst()
-        playSpin()
-        setPhase('spinning')
-      }, shakeTime),
-    )
-
-    // Раскрытие карточки.
-    timers.current.push(
-      window.setTimeout(() => {
-        setBrawler(pendingRef.current)
-        playReveal()
+        playReveal(dropped.rarity)
         setPhase('reveal')
       }, shakeTime + spinTime),
-    )
-  }, [user, prefersReducedMotion, shakeTime, spinTime])
+    ]
+  }, [user, shakeTime, spinTime])
 
   // Пасхалка: Konami-код -> гарантированный легендарный дроп (сам пользователь).
   useEffect(() => {
     let position = 0
     const onKeyDown = (event: KeyboardEvent) => {
+      if (phase !== 'ready') return
       const expected = KONAMI[position]
       if (expected === undefined) return
       if (event.key.toLowerCase() === expected) {
         position += 1
-        if (position === KONAMI.length && phase === 'ready') {
+        if (position === KONAMI.length) {
           position = 0
-          secretArmed.current = true
-          beginOpen()
+          beginOpen(true)
         }
       } else {
         position = 0
@@ -140,9 +114,9 @@ export function MagicApp() {
   )
 
   const openAgain = () => {
+    opening.current = false
     setSecretDrop(false)
     setBrawler(null)
-    setPending(null)
     setPhase('ready')
   }
 
@@ -162,37 +136,23 @@ export function MagicApp() {
         <Chest
           user={{ name: user.name, avatar: user.avatar }}
           opening={phase === 'opening'}
-          onOpen={beginOpen}
+          onOpen={() => beginOpen()}
         />
       )}
 
-      {phase === 'spinning' && pending && (
-        <div className="relative z-10 flex min-h-screen items-center justify-center px-6">
-          <div className="spin-stage relative flex h-64 w-64 items-center justify-center">
-            <div aria-hidden="true" className="rays-spin absolute -inset-16" />
-            <div className="spin-silhouette h-full w-full">
-              {pending.photo ? (
-                <img
-                  src={pending.photo}
-                  alt=""
-                  onError={() => setPending(null)}
-                  className="h-full w-full rounded-full object-cover brightness-0"
-                />
-              ) : (
-                <div
-                  aria-hidden="true"
-                  className="flex h-full w-full items-center justify-center rounded-full border border-white/20 bg-white/10 text-8xl brightness-0"
-                >
-                  {pending.emoji}
-                </div>
-              )}
-            </div>
+      {phase === 'spinning' && brawler && (
+        <div aria-hidden="true" className={`spin-stage rarity-${brawler.rarity}`}>
+          <div className="reward-rays rays-spin" />
+          <div className="spin-ring" />
+          <div className="spin-silhouette">
+            <BrawlerPortrait brawler={brawler} />
           </div>
         </div>
       )}
 
       {phase === 'reveal' && brawler && (
-        <div className="relative z-10 flex min-h-screen flex-col items-center justify-center gap-8 px-6 py-16 text-center">
+        <div className={`reward-stage rarity-${brawler.rarity}`}>
+          <div aria-hidden="true" className="reward-rays reward-rays-slow" />
           <div className="absolute right-5 top-5">
             <LanguageSwitcher />
           </div>
@@ -203,21 +163,18 @@ export function MagicApp() {
             ← {t('chest.back')}
           </a>
 
-          <p className="text-xs font-bold uppercase tracking-[0.3em] text-white/60">
-            {t('reveal.new')}
-          </p>
           <BrawlerCard brawler={brawler} secret={secretDrop} />
-          <div className="flex flex-col gap-3 sm:flex-row">
+          <div className="relative flex items-center justify-center gap-5">
             <button
               type="button"
               onClick={openAgain}
-              className="rounded-full border border-white/15 px-6 py-2.5 text-sm text-white/80 transition-colors hover:border-white/40 hover:text-white"
+              className="arcade-button"
             >
               {t('reveal.again')}
             </button>
             <a
               href="/logout"
-              className="rounded-full border border-white/15 px-6 py-2.5 text-sm text-white/80 transition-colors hover:border-white/40 hover:text-white"
+              className="text-sm text-white/75 hover:text-white"
             >
               {t('chest.logout')}
             </a>
@@ -226,8 +183,8 @@ export function MagicApp() {
       )}
 
       <Confetti active={phase === 'reveal'} />
-      {phase === 'reveal' && (
-        <div aria-hidden="true" className="flash pointer-events-none fixed inset-0 z-50 bg-white" />
+      {!prefersReducedMotion && (phase === 'spinning' || phase === 'reveal') && (
+        <div key={phase} aria-hidden="true" className="reward-flash" />
       )}
     </div>
   )

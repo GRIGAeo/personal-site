@@ -1,7 +1,7 @@
 /**
  * Колода бойцов для страницы /magic.
  * Здесь только данные: имя, редкость, описание и портрет.
- * Портреты лежат в public/: griga.jpg, kakadu.jpg, temshchik.jpg, mister_P.jpg.
+ * Портреты лежат в public/: griga.webp, kakadu.webp, temshchik.webp, mister_P.webp.
  */
 
 import type { Localized } from './config'
@@ -32,7 +32,7 @@ export const deck: Brawler[] = [
       en: 'Frontend OCaml Enjoyer',
     },
     emoji: '😎',
-    photo: asset('griga.jpg'),
+    photo: asset('griga.webp'),
   },
   {
     id: 'kakdu',
@@ -43,7 +43,7 @@ export const deck: Brawler[] = [
       en: 'This brawler works at Jain Street. Dreams of rewriting everything in OCaml',
     },
     emoji: '🧑‍💻',
-    photo: asset('kakadu.jpg'),
+    photo: asset('kakadu.webp'),
   },
   {
     id: 'temschik',
@@ -54,7 +54,7 @@ export const deck: Brawler[] = [
       en: "Loves crypto and runs a shawarma stand, but the tax office can't figure out why his turnover matches the whole Baltics' GDP",
     },
     emoji: '🥙',
-    photo: asset('temshchik.jpg'),
+    photo: asset('temshchik.webp'),
   },
   {
     id: 'mister-p',
@@ -65,6 +65,6 @@ export const deck: Brawler[] = [
       en: 'A certain something with a certain someone',
     },
     emoji: '🕶️',
-    photo: asset('mister_P.jpg'),
+    photo: asset('mister_P.webp'),
   },
 ]
