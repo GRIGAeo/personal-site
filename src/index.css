@@ -7,6 +7,8 @@
   --color-ink: #0a0a0a;
   --color-panel: #111111;
   --color-accent: #8ab4ff;
+  --color-foreground: #f5f7ff;
+  --color-muted: #a4a8b4;
 }
 
 @layer base {
@@ -15,17 +17,26 @@
     color-scheme: dark;
   }
 
+  html[data-theme="light"] {
+    color-scheme: light;
+    --color-ink: #f6f7fb;
+    --color-panel: #ffffff;
+    --color-accent: #234dad;
+    --color-foreground: #162039;
+    --color-muted: #505c75;
+  }
+
   body {
     background-color: var(--color-ink);
-    color: rgb(255 255 255 / 0.78);
+    color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background-color: rgb(138 180 255 / 0.28);
-    color: #ffffff;
+    background-color: color-mix(in srgb, var(--color-accent) 24%, var(--color-ink));
+    color: var(--color-foreground);
   }
 
   :focus-visible {
@@ -56,6 +67,7 @@
 
 /* Оформление markdown-текста из src/content/*.md */
 .markdown {
+  color: var(--color-muted);
   font-size: 1rem;
   line-height: 1.75;
 }
@@ -66,7 +78,7 @@
 
 .markdown h3 {
   margin-top: 2.25rem;
-  color: #ffffff;
+  color: var(--color-foreground);
   font-size: 1.125rem;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -78,7 +90,7 @@
 
 .markdown h4 {
   margin-top: 1.75rem;
-  color: #ffffff;
+  color: var(--color-foreground);
   font-size: 1rem;
   font-weight: 600;
 }
@@ -93,7 +105,7 @@
 }
 
 .markdown ul li::marker {
-  color: rgb(255 255 255 / 0.35);
+  color: var(--color-muted);
 }
 
 .markdown li + li {
@@ -101,14 +113,14 @@
 }
 
 .markdown strong {
-  color: #ffffff;
+  color: var(--color-foreground);
   font-weight: 600;
 }
 
 .markdown a {
   color: var(--color-accent);
   text-decoration: underline;
-  text-decoration-color: rgb(138 180 255 / 0.4);
+  text-decoration-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
   text-underline-offset: 3px;
 }
 
@@ -122,9 +134,9 @@
 }
 
 .markdown blockquote {
-  border-left: 2px solid rgb(255 255 255 / 0.15);
+  border-left: 2px solid color-mix(in srgb, var(--color-foreground) 25%, transparent);
   padding-left: 1rem;
-  color: rgb(255 255 255 / 0.6);
+  color: var(--color-muted);
 }
 
 /* ===== Страница /magic ===== */

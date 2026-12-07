@@ -14,7 +14,7 @@ export function Section({ id, kicker, title, children }: SectionProps) {
   const prefersReducedMotion = useReducedMotion()
 
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="border-t border-white/5 py-20 sm:py-24">
+    <section id={id} aria-labelledby={`${id}-title`} className="border-t border-foreground/5 py-20 sm:py-24">
       <div className="mx-auto w-full max-w-5xl px-5 sm:px-8">
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
@@ -27,7 +27,7 @@ export function Section({ id, kicker, title, children }: SectionProps) {
             <p className="text-xs font-medium uppercase tracking-[0.2em] text-accent/80">{kicker}</p>
             <h2
               id={`${id}-title`}
-              className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-[1.75rem]"
+              className="mt-3 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[1.75rem]"
             >
               {title}
             </h2>

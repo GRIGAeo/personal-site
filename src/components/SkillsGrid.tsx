@@ -14,7 +14,7 @@ export function SkillsGrid() {
     <div className="grid gap-10 sm:grid-cols-2">
       {groups.map((group) => (
         <div key={group.type}>
-          <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-white/40">
+          <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-muted">
             {t(group.titleKey)}
           </h3>
           <ul className="mt-4 flex flex-wrap gap-2">
@@ -23,7 +23,7 @@ export function SkillsGrid() {
               .map((skill) => (
                 <li
                   key={skill.name}
-                  className="rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-sm text-white/70 transition-colors hover:border-accent/40 hover:text-white"
+                  className="rounded-full border border-foreground/10 bg-foreground/[0.03] px-3.5 py-1.5 text-sm text-muted transition-colors hover:border-accent/40 hover:text-foreground"
                 >
                   {skill.name}
                 </li>

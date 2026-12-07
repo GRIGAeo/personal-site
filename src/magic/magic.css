@@ -1,3 +1,14 @@
+.magic-error { color: #ffb5b5; }
+
+[data-theme="light"] .bg-magic {
+  background:
+    radial-gradient(ellipse at 50% 12%, #dce5ff, transparent 70%),
+    radial-gradient(ellipse at 82% 100%, #edddff, transparent 60%),
+    var(--color-ink);
+}
+
+[data-theme="light"] .magic-error { color: #992415; }
+
 .loot-box {
   position: relative;
   isolation: isolate;
@@ -149,6 +160,10 @@
   perspective: 900px;
 }
 
+[data-theme="light"] :is(.spin-stage, .reward-stage) {
+  background: radial-gradient(ellipse at 42% 45%, var(--reward-light), var(--color-ink) 76%);
+}
+
 .reward-rays {
   position: absolute;
   inset: 50% auto auto 50%;
@@ -232,6 +247,7 @@
 }
 
 .reward-details {
+  color: #fff;
   position: relative;
   align-self: center;
   width: min(100%, 28rem);

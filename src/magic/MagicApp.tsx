@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useReducedMotion } from 'motion/react'
-import { LanguageSwitcher } from '../components/LanguageSwitcher'
+import { SiteControls } from '../components/SiteControls'
 import { playOpening, playReveal } from './audio'
 import { BrawlerCard } from './BrawlerCard'
 import { BrawlerPortrait } from './BrawlerPortrait'
@@ -121,11 +121,20 @@ export function MagicApp() {
   }
 
   return (
-    <div className="bg-magic relative min-h-screen overflow-hidden text-white">
+    <div className="bg-magic relative min-h-screen overflow-hidden text-foreground">
       <div aria-hidden="true" className="rays pointer-events-none absolute inset-0 z-0" />
 
+      {phase !== 'loading' && phase !== 'spinning' && (
+        <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-3 px-5 py-4">
+          <a href="/" className="text-sm text-foreground hover:underline">
+            ← {t('chest.back')}
+          </a>
+          <SiteControls />
+        </header>
+      )}
+
       {phase === 'loading' && (
-        <p className="relative z-10 flex min-h-screen items-center justify-center text-white/50">
+        <p className="relative z-10 flex min-h-screen items-center justify-center text-muted">
           …
         </p>
       )}
@@ -153,16 +162,6 @@ export function MagicApp() {
       {phase === 'reveal' && brawler && (
         <div className={`reward-stage rarity-${brawler.rarity}`}>
           <div aria-hidden="true" className="reward-rays reward-rays-slow" />
-          <div className="absolute right-5 top-5">
-            <LanguageSwitcher />
-          </div>
-          <a
-            href="/"
-            className="absolute left-5 top-6 text-sm text-white/40 transition-colors hover:text-white/70"
-          >
-            ← {t('chest.back')}
-          </a>
-
           <BrawlerCard brawler={brawler} secret={secretDrop} />
           <div className="relative flex items-center justify-center gap-5">
             <button
@@ -174,7 +173,7 @@ export function MagicApp() {
             </button>
             <a
               href="/logout"
-              className="text-sm text-white/75 hover:text-white"
+              className="text-sm text-foreground hover:underline"
             >
               {t('chest.logout')}
             </a>

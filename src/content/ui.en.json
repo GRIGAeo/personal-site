@@ -52,6 +52,10 @@
     "ru": "RU",
     "en": "EN"
   },
+  "theme": {
+    "useLight": "Switch to light theme",
+    "useDark": "Switch to dark theme"
+  },
   "a11y": {
     "skip": "Skip to content"
   }

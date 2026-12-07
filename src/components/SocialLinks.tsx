@@ -69,8 +69,8 @@ export function SocialLinks({ variant }: SocialLinksProps) {
               {...(isExternal ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
               className={
                 isHero
-                  ? 'flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-white/65 transition-colors hover:border-accent/40 hover:text-white'
-                  : 'flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.02] px-4 py-3.5 text-sm text-white/70 transition-colors hover:border-accent/40 hover:bg-white/[0.04] hover:text-white'
+                  ? 'flex h-11 w-11 items-center justify-center rounded-full border border-foreground/10 bg-foreground/[0.03] text-muted transition-colors hover:border-accent/40 hover:text-foreground'
+                  : 'flex items-center gap-3 rounded-2xl border border-foreground/10 bg-foreground/[0.02] px-4 py-3.5 text-sm text-muted transition-colors hover:border-accent/40 hover:bg-foreground/[0.04] hover:text-foreground'
               }
             >
               {icons[link.id]}

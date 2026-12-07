@@ -11,7 +11,7 @@ export function LanguageSwitcher() {
     <div
       role="group"
       aria-label={t('language.label')}
-      className="flex items-center rounded-full border border-white/10 bg-white/[0.02] p-0.5"
+      className="flex items-center rounded-full border border-foreground/10 bg-foreground/[0.02] p-0.5"
     >
       {languages.map((language) => {
         const isActive = language === current
@@ -25,7 +25,7 @@ export function LanguageSwitcher() {
             }}
             aria-pressed={isActive}
             className={`rounded-full px-2.5 py-1 text-xs font-medium transition-colors ${
-              isActive ? 'bg-white/10 text-white' : 'text-white/45 hover:text-white/80'
+              isActive ? 'bg-foreground/10 text-foreground' : 'text-muted hover:text-foreground'
             }`}
           >
             {t(`language.${language}`)}

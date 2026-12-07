@@ -58,7 +58,7 @@ export function App() {
 
         <Section id="skills" kicker={t('sections.skills.kicker')} title={t('sections.skills.title')}>
           <SkillsGrid />
-          <div className="mt-14 border-t border-white/5 pt-10">
+          <div className="mt-14 border-t border-foreground/5 pt-10">
             <MarkdownBlock content={markdown.achievements[locale]} />
           </div>
         </Section>
@@ -68,19 +68,19 @@ export function App() {
           kicker={t('sections.contacts.kicker')}
           title={t('sections.contacts.title')}
         >
-          <p className="max-w-xl text-pretty leading-relaxed text-white/60">{t('contacts.lead')}</p>
+          <p className="max-w-xl text-pretty leading-relaxed text-muted">{t('contacts.lead')}</p>
           <div className="mt-6 max-w-xl">
             <SocialLinks variant="contacts" />
           </div>
         </Section>
       </main>
 
-      <footer className="border-t border-white/5 py-10">
-        <div className="mx-auto flex w-full max-w-5xl flex-col gap-3 px-5 text-sm text-white/35 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+      <footer className="border-t border-foreground/5 py-10">
+        <div className="mx-auto flex w-full max-w-5xl flex-col gap-3 px-5 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>{t('footer.rights', { year: new Date().getFullYear() })}</p>
           <p className="flex items-center gap-3">
             <span>{t('footer.madeWith')}</span>
-            <a href="#top" className="transition-colors hover:text-white/70">
+            <a href="#top" className="transition-colors hover:text-foreground">
               {t('footer.backToTop')}
             </a>
           </p>
